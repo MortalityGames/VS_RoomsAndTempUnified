@@ -1,0 +1,3 @@
+[submodule "RoomsAndTempUnified/Code/HarmonyTranspilerHelper"]
+	path = RoomsAndTempUnified/Code/HarmonyTranspilerHelper
+	url = https://github.com/MortalityGames/HarmonyTranspilerHelper.git
