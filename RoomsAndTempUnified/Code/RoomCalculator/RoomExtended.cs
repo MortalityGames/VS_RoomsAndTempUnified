@@ -2,7 +2,7 @@
 using Vintagestory.API.Config;
 using Vintagestory.GameContent;
 
-namespace RoomsAndTempUnified.Code.Patches;
+namespace RoomsAndTempUnified.Code.RoomCalculator;
 
 public class RoomExtended : Room
 {

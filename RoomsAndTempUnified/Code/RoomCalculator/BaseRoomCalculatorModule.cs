@@ -2,7 +2,7 @@ using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
-namespace RoomsAndTempUnified.Code.Patches;
+namespace RoomsAndTempUnified.Code.RoomCalculator;
 
 public class BaseRoomCalculatorModule : IRoomCalculatorModule
 {
