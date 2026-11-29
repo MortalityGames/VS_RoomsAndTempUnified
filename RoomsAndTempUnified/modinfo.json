@@ -1,0 +1,14 @@
+{
+    "$schema": "https://moddbcdn.vintagestory.at/schema/modinfo.latest.json",
+    "type": "Code",
+    "modid": "roomsandtempunified",
+    "name": "Rooms and Temp Unified",
+    "authors": [
+        "MortalityGames"
+    ],
+    "description": "Mod to unify room and room temperature management.",
+    "version": "0.1.0",
+    "dependencies": {
+        "game": "1.22.0"
+    }
+}

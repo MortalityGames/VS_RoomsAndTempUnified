@@ -1,0 +1,19 @@
+{
+    "profiles": {
+        "Client-Linux": {
+            "commandName": "Executable",
+            "executablePath": "$(VINTAGE_STORY_MODDING)/Vintagestory",
+            "commandLineArgs": "--tracelog --dataPath \"$(VINTAGE_STORY_MOD_DATA)\" --openWorld \"RATU\" -pcreativebuilding --addModPath \"$(ProjectDir)/bin/$(Configuration)/Mods\" \"$(ProjectDir)/../inclMods\"",
+            "workingDirectory": "$(VINTAGE_STORY_MODDING)",
+            "environmentVariables": {
+                "SDL_HINT_MOUSE_AUTO_CAPTURE": "0"
+            }
+        },
+        "Client-Win": {
+            "commandName": "Executable",
+            "executablePath": "$(VINTAGE_STORY_MODDING)/Vintagestory.exe",
+            "commandLineArgs": "--tracelog --dataPath \"$(VINTAGE_STORY_MOD_DATA)\" --openWorld \"RATU\" -pcreativebuilding --addModPath \"$(ProjectDir)/bin/$(Configuration)/Mods\" \"$(ProjectDir)/../inclMods\"",
+            "workingDirectory": "$(VINTAGE_STORY_MODDING)"
+        }
+    }
+}
