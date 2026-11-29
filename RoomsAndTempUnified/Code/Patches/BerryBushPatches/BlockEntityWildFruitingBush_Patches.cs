@@ -16,7 +16,7 @@ public static class BlockEntityWildFruitingBush_Patches
         foreach (BlockEntityBehavior behavior in __instance.Behaviors)
             behavior.GetBlockInfo(forPlayer, dsc);
         
-        RoomExtended.GetTempBonusString(___roomness, dsc);
+        RoomUnified.GetTempBonusString(___roomness, dsc);
         
         return false;
     }

@@ -54,7 +54,7 @@ public class Beehive_Patches : HarmonyTranspilerHelper.HarmonyTranspilerHelper
 
     public static void CheckTempBonus(float roomness, StringBuilder dsc)
     {
-	    RoomExtended.GetTempBonusString((int)roomness, dsc);
+	    RoomUnified.GetTempBonusString((int)roomness, dsc);
     }
     
     [HarmonyPatch("TestHarvestable")]
@@ -103,7 +103,7 @@ public class Beehive_Patches : HarmonyTranspilerHelper.HarmonyTranspilerHelper
 
     private static float GetTempBonus(float roomness)
     {
-	    return RoomExtended.GetTemperatureBonus((int)roomness);
+	    return RoomUnified.GetTemperatureBonus((int)roomness);
     }
     
     [HarmonyPatch("OnScanForEmptySkep")]
@@ -147,7 +147,7 @@ public class Beehive_Patches : HarmonyTranspilerHelper.HarmonyTranspilerHelper
 
     private static float CalcRoomness(Room room)
     {
-	    RoomExtended re = room as RoomExtended;
+	    RoomUnified re = room as RoomUnified;
 	    if (re != null)
 		    return re.GetRoomness();
 	    else

@@ -51,7 +51,7 @@ public class BaseRoomCalculatorModule : IRoomCalculatorModule
     public Room CreateRoom(RoomCalculator calculator, out EnumHandHandling handling)
     {
         handling = EnumHandHandling.Handled;
-        return new RoomExtended()
+        return new RoomUnified()
         {
             CoolingWallCount = calculator.CoolingWallCount,
             NonCoolingWallCount = calculator.NonCoolingWallCount,

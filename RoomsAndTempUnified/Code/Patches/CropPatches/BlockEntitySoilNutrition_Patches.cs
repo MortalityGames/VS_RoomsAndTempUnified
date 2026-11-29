@@ -52,6 +52,6 @@ public class BlockEntitySoilNutrition_Patches : HarmonyTranspilerHelper.HarmonyT
 
     public static void CheckTempBonus(BlockEntitySoilNutrition soil, StringBuilder dsc)
     {
-	    RoomExtended.GetTempBonusString(soil.Roomness, dsc);
+	    RoomUnified.GetTempBonusString(soil.Roomness, dsc);
     }
 }

@@ -4,7 +4,7 @@ using Vintagestory.GameContent;
 
 namespace RoomsAndTempUnified.Code.RoomCalculator;
 
-public class RoomExtended : Room
+public class RoomUnified : Room
 {
     public int roomness;
     

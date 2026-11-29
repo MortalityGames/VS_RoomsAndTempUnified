@@ -14,7 +14,7 @@ public static class FruitTreeRootBH_Patches
     {
         RoomRegistry roomRegistry = ___roomreg;
         Room room = ((roomRegistry != null) ? roomRegistry.GetRoomForPosition(___Blockentity.Pos) : null);
-        RoomExtended re = room as RoomExtended;
+        RoomUnified re = room as RoomUnified;
         if (re != null)
         {
             __result = re.GetTemperatureBonus();

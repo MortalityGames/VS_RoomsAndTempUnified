@@ -70,7 +70,7 @@ public class BlockEntityFastForwardGrowth_Patches : HarmonyTranspilerHelper.Harm
 
     private static void GetTempBonus(int roomness, ClimateCondition conds)
     {
-        int tempBonus = RoomExtended.GetTemperatureBonus(roomness);
+        int tempBonus = RoomUnified.GetTemperatureBonus(roomness);
         conds.Temperature += tempBonus;
     }
 
@@ -79,7 +79,7 @@ public class BlockEntityFastForwardGrowth_Patches : HarmonyTranspilerHelper.Harm
     {
         __result = 0;
         Room roomForPosition = ___msFarming.Roomreg?.GetRoomForPosition(___upPos);
-        RoomExtended? extendedRoom = roomForPosition as RoomExtended;
+        RoomUnified? extendedRoom = roomForPosition as RoomUnified;
         if (extendedRoom != null)
         {
             __result = extendedRoom.GetRoomness();

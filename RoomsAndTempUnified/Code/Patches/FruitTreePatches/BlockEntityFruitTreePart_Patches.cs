@@ -21,13 +21,13 @@ public static class BlockEntityFruitTreePart_Patches
         if (fms == null || fms.Roomreg == null) return;
         Room room = fms.Roomreg.GetRoomForPosition(__instance.Pos);
         if (room == null) return;
-        RoomExtended re = room as RoomExtended;
+        RoomUnified re = room as RoomUnified;
         int roomness = 0;
         if (re != null)
             roomness = re.GetRoomness();
         else if (((room.SkylightCount > room.NonSkylightCount && room.ExitCount == 0) ? 1 : 0) > 0)
             roomness = 1;
         
-        RoomExtended.GetTempBonusString(roomness, dsc);
+        RoomUnified.GetTempBonusString(roomness, dsc);
     }
 }
