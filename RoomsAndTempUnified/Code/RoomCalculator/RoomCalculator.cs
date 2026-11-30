@@ -36,6 +36,7 @@ public class RoomCalculator
 	private int iteration = 0;
 	public int ArraySize { get; }
 	private readonly int arraySizeHalf;
+	private readonly int arraySizeMax;
 	private readonly int[] currentVisited;
 	
 	private readonly FastList<IRoomCalculatorModule> roomCalculatorModules;
@@ -49,6 +50,7 @@ public class RoomCalculator
 		
 		this.ArraySize = MaxRoomSize * 2 + 1;
 		arraySizeHalf = (this.ArraySize - 1) / 2;
+		arraySizeMax = arraySizeHalf + arraySizeHalf;
 		currentVisited = new int[ArraySize * ArraySize * ArraySize];
 
 		if (roomCalculatorModules == null)
@@ -184,11 +186,11 @@ public class RoomCalculator
 								break;
 							case BlockFacing.indexEAST:
 								if (dx > maxx)
-									outsideCube = dx > 28 || maxx - minx + 1 >= MaxRoomSize;
+									outsideCube = dx > arraySizeMax || maxx - minx + 1 >= MaxRoomSize;
 								break;
 							case BlockFacing.indexSOUTH:
 								if (dz > maxz)
-									outsideCube = dz > 28 || maxz - minz + 1 >= MaxRoomSize;
+									outsideCube = dz > arraySizeMax || maxz - minz + 1 >= MaxRoomSize;
 								break;
 							case BlockFacing.indexWEST:
 								if (dx < minx)
@@ -196,7 +198,7 @@ public class RoomCalculator
 								break;
 							case BlockFacing.indexUP:
 								if (dy > maxy)
-									outsideCube = dy > 28 || maxy - miny + 1 >= MaxRoomSize;
+									outsideCube = dy > arraySizeMax || maxy - miny + 1 >= MaxRoomSize;
 								break;
 							case BlockFacing.indexDOWN:
 								if (dy < miny)
