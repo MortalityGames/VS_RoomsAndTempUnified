@@ -282,17 +282,26 @@ public class RoomCalculator
 			defaultModule.CheckIsCellar(this, out handling);
 		this.IsCellar = isCellar;
 
-		//Finalise and create room object
-		Room room = null;
+		//Create room object
+		RoomUnified room = null;
 		handling = EnumHandling.PassThrough;
 		foreach (IRoomCalculatorModule module in roomCalculatorModules)
 		{
-			room = module.CreateRoom(this, out handling);
+			room = module.CreateRoom(out handling);
 			if (!handling.CanPassThrough())
 				break;
 		}
 		if (handling.CanRunDefault())
-			defaultModule.CreateRoom(this, out handling);
+			defaultModule.CreateRoom(out handling);
+		//Initialise room object
+		handling = EnumHandling.PassThrough;
+		defaultModule.InitialiseRoom(room, this, out handling);
+		foreach (IRoomCalculatorModule module in roomCalculatorModules)
+		{
+			module.InitialiseRoom(room, this, out handling);
+			if (!handling.CanPassThrough())
+				break;
+		}
 		return room;
 	}
 

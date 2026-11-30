@@ -48,22 +48,25 @@ public class BaseRoomCalculatorModule : IRoomCalculatorModule
         handling = EnumHandling.Handled;
         return isCellar;
     }
-
-    public Room CreateRoom(RoomCalculator calculator, out EnumHandling handling)
+    public RoomUnified CreateRoom(out EnumHandling handling)
     {
         handling = EnumHandling.Handled;
-        return new RoomUnified()
-        {
-            CoolingWallCount = calculator.CoolingWallCount,
-            NonCoolingWallCount = calculator.NonCoolingWallCount,
-            SkylightCount = this.skylightCount,
-            NonSkylightCount = this.nonSkylightCount,
-            ExitCount = calculator.ExitCount,
-            AnyChunkUnloaded = (!calculator.AllChunksLoaded) ? 1 : 0,
-            Location = calculator.Location,
-            PosInRoom = calculator.PosInRoom,
-            IsSmallRoom = calculator.IsSmallRoom,
-            roomness = (calculator.ExitCount == 0 && skylightCount > nonSkylightCount) ? 1 : 0,
-        };
+        return new RoomUnified();
+    }
+    
+    public void InitialiseRoom(RoomUnified room, RoomCalculator calculator, out EnumHandling handling)
+    {
+        room.CoolingWallCount = calculator.CoolingWallCount;
+        room.NonCoolingWallCount = calculator.NonCoolingWallCount;
+        room.SkylightCount = this.skylightCount;
+        room.NonSkylightCount = this.nonSkylightCount;
+        room.ExitCount = calculator.ExitCount;
+        room.AnyChunkUnloaded = (!calculator.AllChunksLoaded) ? 1 : 0;
+        room.Location = calculator.Location;
+        room.PosInRoom = calculator.PosInRoom;
+        room.IsSmallRoom = calculator.IsSmallRoom;
+        room.roomness = (calculator.ExitCount == 0 && skylightCount > nonSkylightCount) ? 1 : 0;
+        
+        handling = EnumHandling.Handled;
     }
 }
