@@ -39,7 +39,15 @@ public class RoomCalculator
 	private readonly int arraySizeMax;
 	private readonly int[] currentVisited;
 	
-	private readonly FastList<IRoomCalculatorModule> roomCalculatorModules;
+	private static FastList<IRoomCalculatorModule> roomCalculatorModules;
+
+	public static void RegisterRoomCalulatorModule(IRoomCalculatorModule module)
+	{
+		if (roomCalculatorModules == null)
+			roomCalculatorModules = new FastList<IRoomCalculatorModule>();
+		if (!roomCalculatorModules.Contains(module))
+			roomCalculatorModules.Add(module);
+	}
 
 	public RoomCalculator()
 	{
@@ -54,10 +62,10 @@ public class RoomCalculator
 		currentVisited = new int[ArraySize * ArraySize * ArraySize];
 
 		if (roomCalculatorModules == null)
-		{
-			this.roomCalculatorModules = new FastList<IRoomCalculatorModule>();
-			roomCalculatorModules.Add(new BaseRoomCalculatorModule());
-		}
+			roomCalculatorModules = new FastList<IRoomCalculatorModule>();
+		
+		//Add base module after all other modules
+		roomCalculatorModules.Add(new BaseRoomCalculatorModule());
 	}
 
 	/// <summary>
