@@ -20,7 +20,7 @@ public class BaseRoomCalculatorModule : IRoomCalculatorModule
         nonSkylightCount = 0;
     }
     
-    public void CheckSkylights(int iteration, int dx, int dy, int dz, BlockPos blockPos, RoomCalculator calculator, out EnumHandHandling handling)
+    public void CheckSkylights(int iteration, int dx, int dy, int dz, BlockPos blockPos, RoomCalculator calculator, out EnumHandling handling)
     {
         int skyLightIndex = dx * calculator.ArraySize + dz;
         if (skyLightXZChecked[skyLightIndex] < iteration)
@@ -31,10 +31,10 @@ public class BaseRoomCalculatorModule : IRoomCalculatorModule
             else
                 this.nonSkylightCount++;
         }
-        handling = EnumHandHandling.Handled;
+        handling = EnumHandling.Handled;
     }
 
-    public bool CheckIsCellar(RoomCalculator calculator, out EnumHandHandling handling)
+    public bool CheckIsCellar(RoomCalculator calculator, out EnumHandling handling)
     {
         Vec3i size = calculator.RoomSize;
         bool isCellar = size.X <= calculator.MaxCellarSize && size.Y <= calculator.MaxCellarSize && size.Z <= calculator.MaxCellarSize;
@@ -45,13 +45,13 @@ public class BaseRoomCalculatorModule : IRoomCalculatorModule
                        || (size.X <= calculator.MaxCellarSize && size.Y <= calculator.MaxCellarSize && size.Z <= calculator.AltMaxCellarSize);
         }
 
-        handling = EnumHandHandling.Handled;
+        handling = EnumHandling.Handled;
         return isCellar;
     }
 
-    public Room CreateRoom(RoomCalculator calculator, out EnumHandHandling handling)
+    public Room CreateRoom(RoomCalculator calculator, out EnumHandling handling)
     {
-        handling = EnumHandHandling.Handled;
+        handling = EnumHandling.Handled;
         return new RoomUnified()
         {
             CoolingWallCount = calculator.CoolingWallCount,

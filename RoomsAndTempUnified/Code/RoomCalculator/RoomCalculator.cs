@@ -33,6 +33,7 @@ public class RoomCalculator
 	public bool IsSmallRoom => IsCellar && ExitCount == 0;
 	
 	//Internal processing
+	private BaseRoomCalculatorModule defaultModule = new BaseRoomCalculatorModule();
 	private int iteration = 0;
 	public int ArraySize { get; }
 	private readonly int arraySizeHalf;
@@ -49,6 +50,11 @@ public class RoomCalculator
 			roomCalculatorModules.Add(module);
 	}
 
+	private static FastList<IRoomCalculatorModule> GetRoomCalculatorModules()
+	{
+		return roomCalculatorModules;
+	}
+
 	public RoomCalculator()
 	{
 		MaxRoomSize = Math.Clamp(RATU_ModSystem.ratuModConfig.maxRoomSize, 1, 512);
@@ -60,19 +66,6 @@ public class RoomCalculator
 		arraySizeHalf = (this.ArraySize - 1) / 2;
 		arraySizeMax = arraySizeHalf + arraySizeHalf;
 		currentVisited = new int[ArraySize * ArraySize * ArraySize];
-
-		if (roomCalculatorModules == null)
-			roomCalculatorModules = new FastList<IRoomCalculatorModule>();
-		
-		//Add base module after all other modules
-		roomCalculatorModules.Add(new BaseRoomCalculatorModule());
-	}
-
-	/// <summary>
-	/// Gets modules for room calculation
-	/// </summary>
-	private void GetRoomCalculatorModules(FastList<IRoomCalculatorModule> roomCalculatorModules)
-	{
 	}
 	
 	/// <summary>
@@ -93,7 +86,9 @@ public class RoomCalculator
 		AllChunksLoaded = true;
 		Location = null;
 		PosInRoom = null;
+		EnumHandling handling;
 		
+		defaultModule.Initialise(this);
 		foreach (IRoomCalculatorModule module in roomCalculatorModules)
 		{
 			module.Initialise(this);
@@ -227,13 +222,15 @@ public class RoomCalculator
 								
 								//Check for skylight (or otherwise check blocks that are inside room)
 								int skyLightIndex = dx * this.ArraySize + dz;
-								EnumHandHandling skylightHandling = EnumHandHandling.NotHandled;
+								handling = EnumHandling.PassThrough;
 								foreach (IRoomCalculatorModule module in roomCalculatorModules)
 								{
-									module.CheckSkylights(iteration, dx, dy, dz, npos, this, out skylightHandling);
-									if (skylightHandling != EnumHandHandling.NotHandled)
+									module.CheckSkylights(iteration, dx, dy, dz, npos, this, out handling);
+									if (!handling.CanPassThrough())
 										break;
 								}
+								if (handling.CanRunDefault())
+									defaultModule.CheckSkylights(iteration, dx, dy, dz, npos, this, out handling);
 								
 								bfsQueue.Enqueue(PackBlockPos(dx, dy, dz));
 							}
@@ -267,24 +264,28 @@ public class RoomCalculator
 
 		//Check if a cellar
 		bool isCellar = false;
-		EnumHandHandling cellarHandling = EnumHandHandling.NotHandled;
+		handling = EnumHandling.PassThrough;
 		foreach (IRoomCalculatorModule module in roomCalculatorModules)
 		{
-			isCellar = module.CheckIsCellar(this, out cellarHandling);
-			if (cellarHandling != EnumHandHandling.NotHandled)
+			isCellar = module.CheckIsCellar(this, out handling);
+			if (!handling.CanPassThrough())
 				break;
 		}
+		if (handling.CanRunDefault())
+			defaultModule.CheckIsCellar(this, out handling);
 		this.IsCellar = isCellar;
 
 		//Finalise and create room object
 		Room room = null;
-		EnumHandHandling roomHandling = EnumHandHandling.NotHandled;
+		handling = EnumHandling.PassThrough;
 		foreach (IRoomCalculatorModule module in roomCalculatorModules)
 		{
-			room = module.CreateRoom(this, out roomHandling);
-			if (roomHandling != EnumHandHandling.NotHandled)
+			room = module.CreateRoom(this, out handling);
+			if (!handling.CanPassThrough())
 				break;
 		}
+		if (handling.CanRunDefault())
+			defaultModule.CreateRoom(this, out handling);
 		return room;
 	}
 
