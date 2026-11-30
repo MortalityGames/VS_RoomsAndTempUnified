@@ -86,7 +86,7 @@ public class RoomCalculator
 		
 		foreach (IRoomCalculatorModule module in roomCalculatorModules)
 		{
-			//TODO
+			module.Initialise(this);
 		}
 		
 		QueueOfInt bfsQueue = new QueueOfInt();
@@ -236,7 +236,7 @@ public class RoomCalculator
 		//Calculate room dimensions and volume
 		Location = new Cuboidi(posX + minx, posY + miny, posZ + minz, posX + maxx, posY + maxy, posZ + maxz);
 		RoomSize = new Vec3i(maxx - minx + 1, maxy - miny + 1, maxz - minz + 1);
-		byte[] posInRoom = new byte[(RoomSize.X * RoomSize.Y * RoomSize.Z + 7) / 8];
+		PosInRoom = new byte[(RoomSize.X * RoomSize.Y * RoomSize.Z + 7) / 8];
 		RoomVolume = 0;
 		for (int dx = 0; dx < RoomSize.X; dx++)
 		{
@@ -248,7 +248,7 @@ public class RoomCalculator
 					if (this.currentVisited[visitedIndex + dz] == iteration)
 					{
 						int index = (dy * RoomSize.Z + dz) * RoomSize.X + dx;
-						posInRoom[index / 8] = (byte)((int)posInRoom[index / 8] | (1 << index % 8));
+						PosInRoom[index / 8] = (byte)((int)PosInRoom[index / 8] | (1 << index % 8));
 						RoomVolume++;
 					}
 				}
@@ -272,7 +272,7 @@ public class RoomCalculator
 		foreach (IRoomCalculatorModule module in roomCalculatorModules)
 		{
 			room = module.CreateRoom(this, out roomHandling);
-			if (cellarHandling != EnumHandHandling.NotHandled)
+			if (roomHandling != EnumHandHandling.NotHandled)
 				break;
 		}
 		return room;

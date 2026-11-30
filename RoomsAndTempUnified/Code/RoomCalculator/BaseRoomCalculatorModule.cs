@@ -13,7 +13,8 @@ public class BaseRoomCalculatorModule : IRoomCalculatorModule
     
     public void Initialise(RoomCalculator calculator)
     {
-        skyLightXZChecked = new int[calculator.ArraySize * calculator.ArraySize];
+        if (skyLightXZChecked == null)
+            skyLightXZChecked = new int[calculator.ArraySize * calculator.ArraySize];
         
         skylightCount = 0;
         nonSkylightCount = 0;
@@ -58,7 +59,7 @@ public class BaseRoomCalculatorModule : IRoomCalculatorModule
             SkylightCount = this.skylightCount,
             NonSkylightCount = this.nonSkylightCount,
             ExitCount = calculator.ExitCount,
-            AnyChunkUnloaded = calculator.AllChunksLoaded ? 0 : 1,
+            AnyChunkUnloaded = (!calculator.AllChunksLoaded) ? 1 : 0,
             Location = calculator.Location,
             PosInRoom = calculator.PosInRoom,
             IsSmallRoom = calculator.IsSmallRoom,
