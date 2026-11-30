@@ -40,7 +40,7 @@ public class RoomUnified : Room
     {
         int tempBonus = GetTemperatureBonus(roomness);
         if (tempBonus > 0)
-            return Lang.Get("shadehouse:greenhousetempbonus", tempBonus.ToString("+#;-#;0"));   //TODO Replace with lang for this mod
+            return Lang.Get("roomsandtempunified:greenhousetempbonus", tempBonus.ToString("+#;-#;0"));
         else
             return null;
     }
