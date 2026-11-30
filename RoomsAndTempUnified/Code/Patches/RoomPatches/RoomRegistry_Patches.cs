@@ -5,6 +5,9 @@ using Vintagestory.GameContent;
 
 namespace RoomsAndTempUnified.Code.Patches;
 
+/// <summary>
+/// Patches Room registry to replace FindRoomForPosition() with RoomCalculator.FindRoomForPosition()
+/// </summary>
 [HarmonyPatchCategory("RATU_Base")]
 [HarmonyPatch(typeof(RoomRegistry))]
 public static class RoomRegistry_Patches

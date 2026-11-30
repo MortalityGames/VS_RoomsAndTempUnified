@@ -11,13 +11,14 @@ namespace RoomsAndTempUnified.Code.RoomCalculator;
 /// </summary>
 public class RoomCalculator
 {
-	//Data available to modules
+	//Config data (available to modules)
 	public int MaxRoomSize { get; }
 	public int MaxCellarSize { get; }
 	public int AltMaxCellarSize { get; }
 	public int AltMaxCellarVolume { get; }
 
 	
+	//Room and room processing data (available to modules)
 	public IWorldAccessor World { get; private set; }
 	public IBlockAccessor BlockAccess { get; private set; }
 	public Vec3i RoomSize { get; private set; }
@@ -32,7 +33,7 @@ public class RoomCalculator
 	
 	public bool IsSmallRoom => IsCellar && ExitCount == 0;
 	
-	//Internal processing
+	//Internal data for room processing
 	private BaseRoomCalculatorModule defaultModule = new BaseRoomCalculatorModule();
 	private int iteration = 0;
 	public int ArraySize { get; }
@@ -42,6 +43,9 @@ public class RoomCalculator
 	
 	private static FastList<IRoomCalculatorModule> roomCalculatorModules;
 
+	/// <summary>
+	/// Register an IRoomCalculatorModule to be called as part of the FindRoomForPosition() process
+	/// </summary>
 	public static void RegisterRoomCalulatorModule(IRoomCalculatorModule module)
 	{
 		if (roomCalculatorModules == null)
@@ -50,6 +54,9 @@ public class RoomCalculator
 			roomCalculatorModules.Add(module);
 	}
 
+	/// <summary>
+	/// Gets modules that have been registered for room calculation
+	/// </summary>
 	private static FastList<IRoomCalculatorModule> GetRoomCalculatorModules()
 	{
 		return roomCalculatorModules;
