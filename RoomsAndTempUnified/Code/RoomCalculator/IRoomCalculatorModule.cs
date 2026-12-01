@@ -31,10 +31,10 @@ public interface IRoomCalculatorModule
     /// <summary>
     /// Creates room object. Can be used to change the inherited type of rooms
     /// </summary>
+    /// <param name="room">The room object. room may be null.<para>Only set if the intent is to replace the default <c>RoomUnified</c> class.</para></param>
     /// <param name="handling">How the other modules should be handled once this module has finished processing.</param>
-    /// <returns>The room object</returns>
     /// <remarks>Base module will be called last</remarks>
-    public RoomUnified CreateRoom(out EnumHandling handling);
+    public void CreateRoom(ref RoomUnified room, out EnumHandling handling);
     
     /// <summary>
     /// Initialises the new room object

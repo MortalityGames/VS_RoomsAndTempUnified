@@ -48,10 +48,11 @@ public class BaseRoomCalculatorModule : IRoomCalculatorModule
         handling = EnumHandling.Handled;
         return isCellar;
     }
-    public RoomUnified CreateRoom(out EnumHandling handling)
+    
+    public void CreateRoom(ref RoomUnified room, out EnumHandling handling)
     {
+        room = new RoomUnified();
         handling = EnumHandling.Handled;
-        return new RoomUnified();
     }
     
     public void InitialiseRoom(RoomUnified room, RoomCalculator calculator, out EnumHandling handling)

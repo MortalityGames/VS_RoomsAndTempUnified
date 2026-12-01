@@ -286,12 +286,12 @@ public class RoomCalculator
 		handling = EnumHandling.PassThrough;
 		foreach (IRoomCalculatorModule module in roomCalculatorModules)
 		{
-			room = module.CreateRoom(out handling);
+			module.CreateRoom(ref room, out handling);
 			if (!handling.CanPassThrough())
 				break;
 		}
-		if (handling.CanRunDefault())
-			defaultModule.CreateRoom(out handling);
+		if (handling.CanRunDefault() && room == null)
+			defaultModule.CreateRoom(ref room, out handling);
 		//Initialise room object
 		handling = EnumHandling.PassThrough;
 		defaultModule.InitialiseRoom(room, this, out handling);
