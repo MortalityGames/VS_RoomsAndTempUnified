@@ -47,8 +47,13 @@ public class RoomCalculator
 	/// <summary>
 	/// Register an IRoomCalculatorModule to be called as part of the FindRoomForPosition() process
 	/// </summary>
-	public static void RegisterRoomCalulatorModule(IRoomCalculatorModule module)
+	internal static void RegisterRoomCalulatorModule(IRoomCalculatorModule module)
 	{
+		foreach (IRoomCalculatorModule curModule in roomCalculatorModules)
+		{
+			if (module.GetType() == curModule.GetType())
+				throw new Exception("Cannot Register same IRoomCalculatorModule more than once");
+		}
 		if (!roomCalculatorModules.Contains(module))
 			roomCalculatorModules.Add(module);
 	}

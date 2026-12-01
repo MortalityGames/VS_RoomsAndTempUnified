@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System;
+using System.Text;
 using RoomsAndTempUnified.Code.RoomCalculation;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
@@ -17,8 +18,13 @@ public class RoomUnified : Room
     /// <summary>
     /// Register an IRoomModule to be called as part of the room's methods
     /// </summary>
-    public static void RegisterRoomCalulatorModule(IRoomModule module)
+    internal static void RegisterRoomModule(IRoomModule module)
     {
+        foreach (IRoomCalculatorModule curModule in roomModules)
+        {
+            if (module.GetType() == curModule.GetType())
+                throw new Exception("Cannot Register same IRoomModule more than once");
+        }
         if (!roomModules.Contains(module))
             roomModules.Add(module);
     }
@@ -26,7 +32,7 @@ public class RoomUnified : Room
     /// <summary>
     /// Gets modules that have been registered for rooms
     /// </summary>
-    private static FastList<IRoomModule> GetRoomCalculatorModules()
+    private static FastList<IRoomModule> GetRoomModules()
     {
         return roomModules;
     }
