@@ -10,8 +10,12 @@ public class BaseRoomModule : IRoomModule
 		if (roomness > 0)
 		{
 			tempBonus = RATU_ModSystem.ratuModConfig.greenhouseTempBonus;
+			handling = EnumHandling.Handled;
 		}
-		handling = EnumHandling.Handled;
+		else
+		{
+			handling = EnumHandling.PassThrough;
+		}
 	}
 	
 	public void GetTemperatureForRoom(int roomness, ClimateCondition climate, ref float temp, out EnumHandling handling)
@@ -20,8 +24,12 @@ public class BaseRoomModule : IRoomModule
 		{
 			int bonus = RoomUnified.GetTemperatureBonus(roomness);
 			temp = climate.Temperature + bonus;
+			handling = EnumHandling.Handled;
 		}
-		handling = EnumHandling.Handled;
+		else
+		{
+			handling = EnumHandling.PassThrough;
+		}
 	}
 	
 	public void GetTempBonusString(int roomness, ref string bonusString, out EnumHandling handling)
@@ -31,7 +39,11 @@ public class BaseRoomModule : IRoomModule
 			int tempBonus = RoomUnified.GetTemperatureBonus(roomness);
 			if (tempBonus > 0)
 				bonusString = Lang.Get("roomsandtempunified:greenhousetempbonus", tempBonus.ToString("+#;-#;0"));
+			handling = EnumHandling.Handled;
 		}
-		handling = EnumHandling.Handled;
+		else
+		{
+			handling = EnumHandling.PassThrough;
+		}
 	}
 }
