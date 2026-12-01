@@ -20,16 +20,9 @@ public class BaseRoomModule : IRoomModule
 	
 	public void GetTemperatureForRoom(int roomness, ClimateCondition climate, ref float temp, out EnumHandling handling)
 	{
-		if (roomness > 0)
-		{
-			int bonus = RoomUnified.GetTemperatureBonus(roomness);
-			temp = climate.Temperature + bonus;
-			handling = EnumHandling.Handled;
-		}
-		else
-		{
-			handling = EnumHandling.PassThrough;
-		}
+		int bonus = RoomUnified.GetTemperatureBonus(roomness);
+		temp = climate.Temperature + bonus;
+		handling = EnumHandling.Handled;
 	}
 	
 	public void GetTempBonusString(int roomness, ref string bonusString, out EnumHandling handling)
@@ -37,8 +30,7 @@ public class BaseRoomModule : IRoomModule
 		if (roomness > 0)
 		{
 			int tempBonus = RoomUnified.GetTemperatureBonus(roomness);
-			if (tempBonus > 0)
-				bonusString = Lang.Get("roomsandtempunified:greenhousetempbonus", tempBonus.ToString("+#;-#;0"));
+			bonusString = Lang.Get("roomsandtempunified:greenhousetempbonus", tempBonus.ToString("+#;-#;0"));
 			handling = EnumHandling.Handled;
 		}
 		else
