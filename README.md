@@ -7,4 +7,4 @@ There are lots of mods that try to make changes to Vintage Story's logic to defi
 - If you are distributing, adapting, or using any code within this work, in any context, then this work is licensed under the [CC BY-NC-SA 4.0 license](https://creativecommons.org/licenses/by-nc-sa/4.0/)   <img src="https://licensebuttons.net/l/by-nc-sa/3.0/88x31.png">
 
 ## Implementing and adding mod compatibility
-See [Usage Guide]([url](https://github.com/MortalityGames/VS_RoomsAndTempUnified/wiki/Usage-Guide))
+See [Usage Guide](https://github.com/MortalityGames/VS_RoomsAndTempUnified/wiki/Usage-Guide)
