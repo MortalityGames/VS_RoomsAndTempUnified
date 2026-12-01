@@ -5,7 +5,7 @@ using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
-namespace RoomsAndTempUnified.Code.RoomCalculator;
+namespace RoomsAndTempUnified.Code.RoomCalculation;
 
 /// <summary>
 /// Class for overriding RoomRegistry FindRoomForPosition() method. To allow for much easier patching

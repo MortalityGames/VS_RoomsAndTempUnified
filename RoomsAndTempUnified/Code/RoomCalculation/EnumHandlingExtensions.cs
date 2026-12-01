@@ -1,6 +1,6 @@
 using Vintagestory.API.Common;
 
-namespace RoomsAndTempUnified.Code.RoomCalculator;
+namespace RoomsAndTempUnified.Code.RoomCalculation;
 
 public static class EnumHandlingExtensions
 {

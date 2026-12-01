@@ -2,7 +2,7 @@ using RoomsAndTempUnified.Code.Rooms;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
-namespace RoomsAndTempUnified.Code.RoomCalculator;
+namespace RoomsAndTempUnified.Code.RoomCalculation;
 
 public interface IRoomCalculatorModule
 {

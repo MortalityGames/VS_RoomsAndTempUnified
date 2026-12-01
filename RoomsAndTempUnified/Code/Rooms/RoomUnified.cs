@@ -1,5 +1,5 @@
 ﻿using System.Text;
-using RoomsAndTempUnified.Code.RoomCalculator;
+using RoomsAndTempUnified.Code.RoomCalculation;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.GameContent;
