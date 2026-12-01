@@ -273,12 +273,12 @@ public class RoomCalculator
 		handling = EnumHandling.PassThrough;
 		foreach (IRoomCalculatorModule module in roomCalculatorModules)
 		{
-			isCellar = module.CheckIsCellar(this, out handling);
+			module.CheckIsCellar(ref isCellar, this, out handling);
 			if (!handling.CanPassThrough())
 				break;
 		}
 		if (handling.CanRunDefault())
-			defaultModule.CheckIsCellar(this, out handling);
+			defaultModule.CheckIsCellar(ref isCellar, this, out handling);
 		this.IsCellar = isCellar;
 
 		//Create room object

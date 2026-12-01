@@ -34,19 +34,21 @@ public class BaseRoomCalculatorModule : IRoomCalculatorModule
         handling = EnumHandling.Handled;
     }
 
-    public bool CheckIsCellar(RoomCalculator calculator, out EnumHandling handling)
+    public void CheckIsCellar(ref bool isCellar, RoomCalculator calculator, out EnumHandling handling)
     {
+        handling = EnumHandling.Handled;
+        if (isCellar) return;
+        
         Vec3i size = calculator.RoomSize;
-        bool isCellar = size.X <= calculator.MaxCellarSize && size.Y <= calculator.MaxCellarSize && size.Z <= calculator.MaxCellarSize;
+        //Check if cellar is all dimensions (x,y,z) less than MaxCellarSize
+        isCellar = size.X <= calculator.MaxCellarSize && size.Y <= calculator.MaxCellarSize && size.Z <= calculator.MaxCellarSize;
+        //Otherwise, cellar can be 1 dimension at AltMaxCellarSize and other 2 dimensions at MaxCellarSize, as long as volume is less than AltMaxCellarVolume
         if (!isCellar && calculator.RoomVolume <= calculator.AltMaxCellarVolume)
         {
             isCellar = (size.X <= calculator.AltMaxCellarSize && size.Y <= calculator.MaxCellarSize && size.Z <= calculator.MaxCellarSize)
                        || (size.X <= calculator.MaxCellarSize && size.Y <= calculator.AltMaxCellarSize && size.Z <= calculator.MaxCellarSize)
                        || (size.X <= calculator.MaxCellarSize && size.Y <= calculator.MaxCellarSize && size.Z <= calculator.AltMaxCellarSize);
         }
-
-        handling = EnumHandling.Handled;
-        return isCellar;
     }
     
     public void CreateRoom(ref RoomUnified room, out EnumHandling handling)
