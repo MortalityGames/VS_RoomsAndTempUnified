@@ -1,4 +1,5 @@
 using System;
+using RoomsAndTempUnified.Code.Rooms;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
@@ -41,15 +42,13 @@ public class RoomCalculator
 	private readonly int arraySizeMax;
 	private readonly int[] currentVisited;
 	
-	private static FastList<IRoomCalculatorModule> roomCalculatorModules;
+	private static FastList<IRoomCalculatorModule> roomCalculatorModules = new FastList<IRoomCalculatorModule>();
 
 	/// <summary>
 	/// Register an IRoomCalculatorModule to be called as part of the FindRoomForPosition() process
 	/// </summary>
 	public static void RegisterRoomCalulatorModule(IRoomCalculatorModule module)
 	{
-		if (roomCalculatorModules == null)
-			roomCalculatorModules = new FastList<IRoomCalculatorModule>();
 		if (!roomCalculatorModules.Contains(module))
 			roomCalculatorModules.Add(module);
 	}

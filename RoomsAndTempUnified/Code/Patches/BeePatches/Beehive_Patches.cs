@@ -3,7 +3,7 @@ using System.Reflection.Emit;
 using System.Runtime.Serialization;
 using System.Text;
 using HarmonyLib;
-using RoomsAndTempUnified.Code.RoomCalculator;
+using RoomsAndTempUnified.Code.Rooms;
 using Vintagestory.GameContent;
 
 namespace RoomsAndTempUnified.Code.Patches;

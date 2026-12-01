@@ -1,5 +1,5 @@
 ﻿using HarmonyLib;
-using RoomsAndTempUnified.Code.RoomCalculator;
+using RoomsAndTempUnified.Code.Rooms;
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;
 
@@ -12,8 +12,7 @@ public static class FruitTreeRootBH_Patches
     [HarmonyPatch("getGreenhouseTempBonus")]
     static bool Prefix(float __result, BlockEntity ___Blockentity, RoomRegistry ___roomreg, ICoreAPI ___Api)
     {
-        RoomRegistry roomRegistry = ___roomreg;
-        Room room = ((roomRegistry != null) ? roomRegistry.GetRoomForPosition(___Blockentity.Pos) : null);
+        Room room = ((___roomreg != null) ? ___roomreg.GetRoomForPosition(___Blockentity.Pos) : null);
         RoomUnified re = room as RoomUnified;
         if (re != null)
         {
