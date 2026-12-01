@@ -1,6 +1,7 @@
 ﻿using System.Text;
+using RoomsAndTempUnified.Code.RoomCalculator;
 using Vintagestory.API.Common;
-using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 using Vintagestory.GameContent;
 
 namespace RoomsAndTempUnified.Code.Rooms;
@@ -10,11 +11,34 @@ namespace RoomsAndTempUnified.Code.Rooms;
 /// </summary>
 public class RoomUnified : Room
 {
+    private static IRoomModule defaultModule = new BaseRoomModule();
+    private static FastList<IRoomModule> roomModules = new FastList<IRoomModule>();
+    
+    /// <summary>
+    /// Register an IRoomModule to be called as part of the room's methods
+    /// </summary>
+    public static void RegisterRoomCalulatorModule(IRoomModule module)
+    {
+        if (!roomModules.Contains(module))
+            roomModules.Add(module);
+    }
+
+    /// <summary>
+    /// Gets modules that have been registered for rooms
+    /// </summary>
+    private static FastList<IRoomModule> GetRoomCalculatorModules()
+    {
+        return roomModules;
+    }
+    
     /// <summary>
     /// A measure of the type of room. 0 = no room. 1 = greenhouse. -1 used by Shadehouses mod
     /// </summary>
     public int roomness;
     
+    /// <summary>
+    /// Gets the measure of the type of room. 0 = no room. 1 = greenhouse. -1 used by Shadehouses mod
+    /// </summary>
     public int GetRoomness()
     {
         return this.roomness;
@@ -33,10 +57,18 @@ public class RoomUnified : Room
     /// </summary>
     public static int GetTemperatureBonus(int roomness)
     {
-        if (roomness > 0)
-            return RATU_ModSystem.ratuModConfig.greenhouseTempBonus;
-        else
-            return 0;
+        int tempBonus = 0;
+        EnumHandling handling = EnumHandling.PassThrough;
+        foreach (IRoomModule module in roomModules)
+        {
+            module.GetTemperatureBonus(roomness, ref tempBonus, out handling);
+            if (!handling.CanPassThrough())
+                break;
+        }
+        if (handling.CanRunDefault())
+            defaultModule.GetTemperatureBonus(roomness, ref tempBonus, out handling);
+        
+        return tempBonus;
     }
 
     /// <summary>
@@ -52,8 +84,18 @@ public class RoomUnified : Room
     /// </summary>
     public static float GetTemperatureForRoom(int roomness, ClimateCondition climate)
     {
-        int bonus = GetTemperatureBonus(roomness);
-        return climate.Temperature + bonus;
+        float temp = 0;
+        EnumHandling handling = EnumHandling.PassThrough;
+        foreach (IRoomModule module in roomModules)
+        {
+            module.GetTemperatureForRoom(roomness, climate, ref temp, out handling);
+            if (!handling.CanPassThrough())
+                break;
+        }
+        if (handling.CanRunDefault())
+            defaultModule.GetTemperatureForRoom(roomness, climate, ref temp, out handling);
+        
+        return temp;
     }
 
     /// <summary>
@@ -77,11 +119,18 @@ public class RoomUnified : Room
     /// </summary>
     public static string GetTempBonusString(int roomness)
     {
-        int tempBonus = GetTemperatureBonus(roomness);
-        if (tempBonus > 0)
-            return Lang.Get("roomsandtempunified:greenhousetempbonus", tempBonus.ToString("+#;-#;0"));
-        else
-            return null;
+        string bonusString = null;
+        EnumHandling handling = EnumHandling.PassThrough;
+        foreach (IRoomModule module in roomModules)
+        {
+            module.GetTempBonusString(roomness, ref bonusString, out handling);
+            if (!handling.CanPassThrough())
+                break;
+        }
+        if (handling.CanRunDefault())
+            defaultModule.GetTempBonusString(roomness, ref bonusString, out handling);
+        
+        return bonusString;
     }
 
     /// <summary>

@@ -35,13 +35,13 @@ public class RoomCalculator
 	public bool IsSmallRoom => IsCellar && ExitCount == 0;
 	
 	//Internal data for room processing
-	private BaseRoomCalculatorModule defaultModule = new BaseRoomCalculatorModule();
 	private int iteration = 0;
 	public int ArraySize { get; }
 	private readonly int arraySizeHalf;
 	private readonly int arraySizeMax;
 	private readonly int[] currentVisited;
 	
+	private BaseRoomCalculatorModule defaultModule = new BaseRoomCalculatorModule();
 	private static FastList<IRoomCalculatorModule> roomCalculatorModules = new FastList<IRoomCalculatorModule>();
 
 	/// <summary>
